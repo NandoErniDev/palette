@@ -1,12 +1,4 @@
-import {
-  clamp,
-  formatHsl,
-  formatRgb,
-  hexToHsl,
-  hexToRgb,
-  hslToHex,
-  withLightness,
-} from "./convert";
+import { clamp, formatHsl, formatRgb, hexToHsl, hexToRgb, hslToHex, mix } from "./convert";
 
 export const MIN_COLORS = 2;
 export const MAX_COLORS = 8;
@@ -68,16 +60,17 @@ export function applyHarmonyWithLocks(
   );
 }
 
-/** Five lighter and five darker steps of a colour, nearest first. */
+/**
+ * Five lighter and five darker steps of a colour, nearest first. Blending in
+ * sRGB keeps every step distinct even when the colour sits at the very edge of
+ * the lightness range, where HSL offsets would all clamp to the same value.
+ */
 export function variations(hex: string): { lighter: string[]; darker: string[] } {
-  const { l } = hexToHsl(hex);
-  const lighter = [10, 18, 26, 34, 42].map((step) =>
-    withLightness(hex, clamp(l + step, 0, 97)),
-  );
-  const darker = [10, 18, 26, 34, 42].map((step) =>
-    withLightness(hex, clamp(l - step, 3, 100)),
-  );
-  return { lighter, darker };
+  const steps = [0.14, 0.27, 0.4, 0.54, 0.68];
+  return {
+    lighter: steps.map((amount) => mix(hex, "#ffffff", amount)),
+    darker: steps.map((amount) => mix(hex, "#000000", amount)),
+  };
 }
 
 export function moveColor(colors: string[], from: number, to: number): string[] {

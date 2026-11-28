@@ -162,6 +162,14 @@ describe("palette utilities", () => {
     expect(hexToHsl(darker[0]).l).toBeLessThan(hexToHsl("#3366cc").l);
   });
 
+  it("keeps every variation distinct, even near black and white", () => {
+    for (const base of ["#0b0b0c", "#2c2c2e", "#f2f2f7"]) {
+      const { lighter, darker } = variations(base);
+      expect(new Set(lighter).size).toBe(5);
+      expect(new Set(darker).size).toBe(5);
+    }
+  });
+
   it("exports CSS variables", () => {
     const css = toCssVariables(["#0b0b0c", "#0071e3"]);
     expect(css).toBe(":root {\n  --color-1: #0b0b0c;\n  --color-2: #0071e3;\n}");
