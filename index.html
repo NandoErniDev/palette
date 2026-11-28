@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PALETTE — colour palettes, harmony and contrast</title>
+    <meta
+      name="description"
+      content="PALETTE is a quiet colour workbench: generate palettes, build harmonies, check WCAG contrast and export CSS or JSON."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfbfd" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PALETTE" />
+    <meta property="og:title" content="PALETTE — colour palettes, harmony and contrast" />
+    <meta
+      property="og:description"
+      content="Generate, harmonise, test and export colour palettes. No login, no trackers."
+    />
+    <meta property="og:url" content="https://palette.naerdev.ch/" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("palette.theme.v1");
+          var preference = raw ? JSON.parse(raw) : "system";
+          var dark =
+            preference === "dark" ||
+            (preference !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
